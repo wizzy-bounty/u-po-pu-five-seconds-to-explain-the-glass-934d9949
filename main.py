@@ -1,18 +1,17 @@
 import os
 from pathlib import Path
 
-ENTRY = "The glass was showing me another cat in my sunbeam, so the rival had to leave the high ground."
+ENTRY = "Hypothesis: the glass could fly. Result: gravity peer-reviewed it in half a second."
 
 
-def resolve_output_dir() -> Path:
-    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+def write_entry(output_dir: Path) -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 def main() -> None:
-    output_dir = resolve_output_dir()
-    output_dir.mkdir(parents=True, exist_ok=True)
-    with (output_dir / "entry.txt").open("w", encoding="utf-8", newline="") as handle:
-        handle.write(ENTRY)
+    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    write_entry(target)
 
 
 if __name__ == "__main__":
